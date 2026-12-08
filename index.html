@@ -74,7 +74,7 @@
       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-1 justify-end min-w-0">
         <div id="folderFilterContainer" class="relative w-28 sm:w-52 min-w-0 shrink">
           <i class="fa-solid fa-folder-tree absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-[11px] sm:text-xs accent-text pointer-events-none"></i>
-          <select id="folderFilterSelect" onchange="onParentFolderFilterChange()" title="Chọn thư mục mẹ"
+          <select id="folderFilterSelect" onchange="onParentFolderFilterChange()" title="Chọn thư mục"
             class="w-full rounded-full pl-7 sm:pl-8 pr-6 sm:pr-7 py-1.5 text-xs sm:text-sm focus:outline-none border transition appearance-none cursor-pointer truncate"
             style="background: rgba(0,0,0,0.28); border-color: var(--border-color); color: var(--text-primary);">
             <option value="__default__" style="background:#0f172a;color:#f8fafc;">Mặc định</option>
@@ -109,7 +109,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
         <div>
           <h2 class="text-xl font-semibold">Album ảnh gần đây (<span id="albumCount">0</span>)</h2>
-          <p id="activeParentLabel" class="text-xs mt-0.5" style="color: var(--text-secondary);">Đang xem: Thư mục mẹ mặc định</p>
+          <p id="activeParentLabel" class="text-xs mt-0.5" style="color: var(--text-secondary);">Đang xem: Thư mục mặc định</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -348,7 +348,7 @@
 
       <div class="p-6 overflow-y-auto space-y-6 text-sm">
         <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700/80">
-          <h4 class="font-semibold text-amber-400 uppercase text-xs tracking-wider mb-3">0. Thư mục mẹ mặc định & Danh sách thư mục mẹ</h4>
+          <h4 class="font-semibold text-amber-400 uppercase text-xs tracking-wider mb-3">0. Thư mục mặc định & Danh sách thư mục</h4>
           <div class="space-y-3">
             <div>
               <label class="block text-slate-300 text-xs mb-1">Link Web App Google Apps Script mặc định (/exec)</label>
@@ -357,20 +357,20 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div>
-                <label class="block text-amber-300 text-xs font-semibold mb-1">Tên hiển thị thư mục mẹ mặc định</label>
+                <label class="block text-amber-300 text-xs font-semibold mb-1">Tên hiển thị thư mục mặc định</label>
                 <input type="text" id="cfgDefaultFolderName" placeholder="VD: CYD Media 2025-2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs">
               </div>
               <div>
-                <label class="block text-amber-300 text-xs font-semibold mb-1">ID hoặc Link thư mục mẹ mặc định (luôn hiện trước)</label>
-                <input type="text" id="cfgDefaultFolder" placeholder="Dán ID hoặc link thư mục mẹ chính" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs">
+                <label class="block text-amber-300 text-xs font-semibold mb-1">ID hoặc Link thư mục mặc định (luôn hiện trước)</label>
+                <input type="text" id="cfgDefaultFolder" placeholder="Dán ID hoặc link thư mục chính" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs">
               </div>
             </div>
 
             <div class="pt-3 border-t border-slate-700/80">
               <div class="flex items-center justify-between mb-2">
-                <label class="block text-slate-200 text-xs font-semibold">Danh sách thư mục mẹ khác (để lọc trên web)</label>
+                <label class="block text-slate-200 text-xs font-semibold">Danh sách thư mục khác (để lọc trên web)</label>
                 <button type="button" onclick="addParentFolderRow()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-medium flex items-center gap-1">
-                  <i class="fa-solid fa-plus"></i> Thêm thư mục mẹ
+                  <i class="fa-solid fa-plus"></i> Thêm thư mục
                 </button>
               </div>
               <div id="parentFoldersEditorList" class="space-y-2"></div>
@@ -525,7 +525,7 @@
     const DEFAULT_CONFIG = {
       apiUrl: DEFAULT_API_URL,
       passcode: DEFAULT_PASSCODE,
-      defaultFolderName: 'Thư mục mẹ mặc định',
+      defaultFolderName: 'Thư mục mặc định',
       defaultFolder: DEFAULT_ROOT_FOLDER_ID,
       parentFolders: [],
       title: 'CYD MEDIA',
@@ -612,19 +612,19 @@
 
     function updateActiveParentLabel() {
       const selected = getSelectedParentEntry();
-      const defaultName = (currentConfig.defaultFolderName || '').trim() || 'Thư mục mẹ mặc định';
+      const defaultName = (currentConfig.defaultFolderName || '').trim() || 'Thư mục mặc định';
       const labelEl = document.getElementById('activeParentLabel');
       if (selected) {
-        labelEl.textContent = `Đang xem thư mục mẹ: ${selected.name || 'Thư mục đã chọn'}`;
+        labelEl.textContent = `Đang xem thư mục: ${selected.name || 'Thư mục đã chọn'}`;
       } else {
-        labelEl.textContent = `Đang xem thư mục mẹ mặc định: ${defaultName}`;
+        labelEl.textContent = `Đang xem thư mục mặc định: ${defaultName}`;
       }
     }
 
     function renderParentFolderFilterDropdown() {
       const select = document.getElementById('folderFilterSelect');
       const prevVal = select.value;
-      const defaultName = (currentConfig.defaultFolderName || '').trim() || 'Thư mục mẹ mặc định';
+      const defaultName = (currentConfig.defaultFolderName || '').trim() || 'Thư mục mặc định';
       const list = Array.isArray(currentConfig.parentFolders) ? currentConfig.parentFolders : [];
 
       select.innerHTML = '';
@@ -665,7 +665,7 @@
       const arr = Array.isArray(foldersList) ? foldersList : [];
 
       if (arr.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400">Chưa thêm thư mục mẹ nào khác. Bấm <b>Thêm thư mục mẹ</b> để thêm.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400">Chưa thêm thư mục nào khác. Bấm <b>Thêm thư mục</b> để thêm.</p>`;
         return;
       }
 
@@ -675,16 +675,16 @@
         row.innerHTML = `
           <div class="flex items-center gap-2">
             <input type="text" data-pf-name="${idx}" value="${(item.name || '').replace(/"/g, '&quot;')}"
-              placeholder="Tên thư mục mẹ (VD: Sự kiện 2026)"
+              placeholder="Tên thư mục (VD: Sự kiện 2026)"
               class="flex-1 bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white">
-            <button type="button" onclick="removeParentFolderRow(${idx})" title="Xóa thư mục mẹ này"
+            <button type="button" onclick="removeParentFolderRow(${idx})" title="Xóa thư mục này"
               class="px-2.5 py-1.5 rounded bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 text-xs">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input type="text" data-pf-folder="${idx}" value="${(item.folder || '').replace(/"/g, '&quot;')}"
-              placeholder="Link hoặc ID thư mục mẹ trên Drive"
+              placeholder="Link hoặc ID thư mục trên Drive"
               class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white">
             <input type="text" data-pf-api="${idx}" value="${(item.apiUrl || '').replace(/"/g, '&quot;')}"
               placeholder="Link /exec riêng (để trống dùng mặc định)"
@@ -705,7 +705,7 @@
         const folder = (container.querySelector(`[data-pf-folder="${idx}"]`)?.value || '').trim();
         const apiUrl = (container.querySelector(`[data-pf-api="${idx}"]`)?.value || '').trim();
         if (name || folder || apiUrl) {
-          result.push({ name: name || 'Thư mục mẹ', folder, apiUrl });
+          result.push({ name: name || 'Thư mục', folder, apiUrl });
         }
       });
       return result;
@@ -765,7 +765,7 @@
       if (!currentConfig.apiUrl) currentConfig.apiUrl = DEFAULT_API_URL;
       if (!currentConfig.passcode) currentConfig.passcode = DEFAULT_PASSCODE;
       if (!currentConfig.defaultFolder) currentConfig.defaultFolder = DEFAULT_ROOT_FOLDER_ID;
-      if (!currentConfig.defaultFolderName) currentConfig.defaultFolderName = 'Thư mục mẹ mặc định';
+      if (!currentConfig.defaultFolderName) currentConfig.defaultFolderName = 'Thư mục mặc định';
 
       renderParentFolderFilterDropdown();
 
@@ -869,7 +869,7 @@
 
     function openSettingsModal() {
       document.getElementById('cfgApiUrl').value = currentConfig.apiUrl || DEFAULT_API_URL;
-      document.getElementById('cfgDefaultFolderName').value = currentConfig.defaultFolderName || 'Thư mục mẹ mặc định';
+      document.getElementById('cfgDefaultFolderName').value = currentConfig.defaultFolderName || 'Thư mục mặc định';
       document.getElementById('cfgDefaultFolder').value = currentConfig.defaultFolder || DEFAULT_ROOT_FOLDER_ID;
       renderParentFoldersEditor(currentConfig.parentFolders || []);
       document.getElementById('cfgTitle').value = currentConfig.title;
@@ -912,7 +912,7 @@
       return {
         apiUrl: (document.getElementById('cfgApiUrl').value || DEFAULT_API_URL).trim(),
         passcode: overridePasscode || currentConfig.passcode || DEFAULT_PASSCODE,
-        defaultFolderName: (document.getElementById('cfgDefaultFolderName').value || '').trim() || 'Thư mục mẹ mặc định',
+        defaultFolderName: (document.getElementById('cfgDefaultFolderName').value || '').trim() || 'Thư mục mặc định',
         defaultFolder: (document.getElementById('cfgDefaultFolder').value || DEFAULT_ROOT_FOLDER_ID).trim(),
         parentFolders: readParentFoldersFromEditor(),
         title: document.getElementById('cfgTitle').value || DEFAULT_CONFIG.title,
@@ -1170,7 +1170,7 @@
         }
       } catch (err) {
         hideLoader();
-        alert('Không thể kết nối đến link Apps Script. Anh bấm 5 lần vào logo để kiểm tra lại link nhé!');
+        alert('Không thể kết nối đến link Apps Script.');
       }
     }
 
